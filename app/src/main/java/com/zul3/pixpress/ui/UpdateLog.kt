@@ -35,6 +35,13 @@ object UpdateLog {
 
     val all = listOf(
         AppUpdate(
+            "1.0.12", "17 Dec 2026", "3 AM switch on Home",
+            listOf(
+                "New on/off switch for the automatic 3 AM run, right on the Home screen.",
+                "Turn it off and photos are only converted when you tap Convert now.",
+            ),
+        ),
+        AppUpdate(
             "1.0", "17 Dec 2026", "First version",
             listOf(
                 "Turns JPG, PNG and HEIC photos in your Pictures folder into smaller WebP files.",

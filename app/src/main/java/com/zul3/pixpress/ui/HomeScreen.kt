@@ -214,12 +214,12 @@ fun HomeScreen(pad: PaddingValues, resumeTick: Int, onOpenSettings: () -> Unit) 
 
         item {
             SectionCard("Nightly check", Icons.Rounded.NightsStay) {
-                if (settings.nightlyEnabled) {
-                    Text("On, next at ${nextRunText(Scheduler.next3am())}", style = MaterialTheme.typography.bodyLarge)
-                } else {
-                    Text("Off", style = MaterialTheme.typography.bodyLarge)
-                    TextButton(onClick = { Scheduler.setNightly(ctx, true) }) { Text("Turn on") }
-                }
+                SwitchRow(
+                    "Auto convert at 3 AM",
+                    if (settings.nightlyEnabled) "On, next at ${nextRunText(Scheduler.next3am())}"
+                    else "Off. Photos are only converted when you tap Convert now.",
+                    settings.nightlyEnabled,
+                ) { Scheduler.setNightly(ctx, it) }
                 if (stats.lastRunAt > 0) {
                     Row(verticalAlignment = Alignment.Top) {
                         Icon(
