@@ -32,7 +32,12 @@ jobs:
           KEYSTORE_B64: ${{ secrets.PIXPRESS_KEYSTORE_B64 }}
         run: |
           if [ -n "$KEYSTORE_B64" ]; then
-            echo "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/pixpress.jks"
+            # Pasted secrets can pick up spaces or line breaks, so strip them first.
+            printf '%s' "$KEYSTORE_B64" | tr -d ' \r\n\t' | base64 -d > "$RUNNER_TEMP/pixpress.jks" || {
+              echo "::error::PIXPRESS_KEYSTORE_B64 is not valid base64. Paste the whole of pixpress-keystore-base64.txt again."
+              exit 1
+            }
+            echo "Key file size: $(wc -c < "$RUNNER_TEMP/pixpress.jks") bytes (expected 4236)"
             echo "PIXPRESS_KEYSTORE=$RUNNER_TEMP/pixpress.jks" >> "$GITHUB_ENV"
           else
             echo "::warning::No signing key secret, using a debug key."
