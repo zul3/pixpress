@@ -32,6 +32,11 @@ jobs:
           KEYSTORE_B64: ${{ secrets.PIXPRESS_KEYSTORE_B64 }}
         run: |
           if [ -n "$KEYSTORE_B64" ]; then
+            # Safe checks only (no part of the key is printed): length, stray characters, start.
+            CLEAN=$(printf '%s' "$KEYSTORE_B64" | tr -d ' \r\n\t')
+            echo "Secret length: ${#CLEAN} (expected 5648)"
+            echo "Characters that are not base64: $(printf '%s' "$CLEAN" | tr -d 'A-Za-z0-9+/=' | wc -c)"
+            case "$CLEAN" in MII*) echo "Start looks right";; *) echo "Start looks wrong";; esac
             # Pasted secrets can pick up spaces or line breaks, so strip them first.
             printf '%s' "$KEYSTORE_B64" | tr -d ' \r\n\t' | base64 -d > "$RUNNER_TEMP/pixpress.jks" || {
               echo "::error::PIXPRESS_KEYSTORE_B64 is not valid base64. Paste the whole of pixpress-keystore-base64.txt again."
