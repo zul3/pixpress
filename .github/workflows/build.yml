@@ -48,6 +48,19 @@ jobs:
             echo "::warning::No signing key secret, using a debug key."
           fi
 
+      - name: Check signing secrets
+        if: env.PIXPRESS_KEYSTORE != ''
+        env:
+          SP: ${{ secrets.PIXPRESS_KEYSTORE_PASSWORD }}
+          KP: ${{ secrets.PIXPRESS_KEY_PASSWORD }}
+          KA: ${{ secrets.PIXPRESS_KEY_ALIAS }}
+        run: |
+          # Lengths only, never the values.
+          echo "Keystore password length: ${#SP}, key password length: ${#KP}, alias length: ${#KA}"
+          keytool -list -keystore "$PIXPRESS_KEYSTORE" -storepass "$SP" -alias "$KA" > /dev/null 2>&1 \
+            && echo "Keystore password and alias work" \
+            || { echo "::error::PIXPRESS_KEYSTORE_PASSWORD or PIXPRESS_KEY_ALIAS is wrong. Paste only the password from signing-password.txt."; exit 1; }
+
       - name: Build the APK
         env:
           VERSION_CODE: ${{ github.run_number }}
