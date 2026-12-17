@@ -52,17 +52,16 @@ jobs:
         if: env.PIXPRESS_KEYSTORE != ''
         env:
           SP: ${{ secrets.PIXPRESS_KEYSTORE_PASSWORD }}
-          KA: ${{ secrets.PIXPRESS_KEY_ALIAS }}
         run: |
           # Pasted secrets can carry spaces or line breaks; trim them. The key uses the
           # same password as the keystore. Lengths only are printed, never the values.
           PW=$(printf '%s' "$SP" | tr -d ' \r\n\t')
-          AL=$(printf '%s' "$KA" | tr -d ' \r\n\t')
+          AL=pixpress   # the alias is not secret
           echo "::add-mask::$PW"
-          echo "Password length after trim: ${#PW} (expected 32), alias length: ${#AL} (expected 8)"
+          echo "Password length after trim: ${#PW} (expected 32)"
           keytool -list -keystore "$PIXPRESS_KEYSTORE" -storepass "$PW" -alias "$AL" > /dev/null 2>&1 \
             && echo "Keystore password and alias work" \
-            || { echo "::error::PIXPRESS_KEYSTORE_PASSWORD or PIXPRESS_KEY_ALIAS is wrong. Paste only the password from signing-password.txt."; exit 1; }
+            || { echo "::error::PIXPRESS_KEYSTORE_PASSWORD is wrong. Paste only the password from signing-password.txt."; exit 1; }
           echo "PIXPRESS_PW=$PW" >> "$GITHUB_ENV"
           echo "PIXPRESS_AL=$AL" >> "$GITHUB_ENV"
 
