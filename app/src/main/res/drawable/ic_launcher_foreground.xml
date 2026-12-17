@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <!-- photo card -->
+    <path android:fillColor="#FFF8F0"
+        android:pathData="M40,38 h28 a4,4 0 0 1 4,4 v24 a4,4 0 0 1 -4,4 h-28 a4,4 0 0 1 -4,-4 v-24 a4,4 0 0 1 4,-4z" />
+    <!-- sun -->
+    <path android:fillColor="#FF7A59"
+        android:pathData="M61,47 m-4,0 a4,4 0 1 0 8,0 a4,4 0 1 0 -8,0" />
+    <!-- mountains -->
+    <path android:fillColor="#0E7C6B"
+        android:pathData="M40,64 L50,51 L57,59 L61,55 L68,64z" />
+    <!-- squeeze arrows -->
+    <path android:fillColor="#FF7A59" android:pathData="M24,54 L32,48 L32,60z" />
+    <path android:fillColor="#FF7A59" android:pathData="M84,54 L76,48 L76,60z" />
+</vector>

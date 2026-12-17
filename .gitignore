@@ -1,0 +1,12 @@
+.gradle/
+build/
+local.properties
+.idea/
+*.iml
+captures/
+.DS_Store
+# Never commit signing keys: this repo is public. The key lives in GitHub Actions secrets.
+*.jks
+*.keystore
+*.p12
+signing.properties
