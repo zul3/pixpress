@@ -86,6 +86,32 @@ object Scheduler {
         sync(ctx)
     }
 
+    /**
+     * Converts the folders and photos picked in the Gallery. If a run is already going,
+     * this one waits and starts right after it.
+     */
+    fun convertPicked(ctx: Context, dirs: List<java.io.File>, files: List<java.io.File> = emptyList()) {
+        var listPath: String? = null
+        if (files.isNotEmpty()) {
+            val list = java.io.File(ctx.cacheDir, "picked-${System.nanoTime()}.txt")
+            list.writeText(files.joinToString("\n") { it.absolutePath })
+            listPath = list.absolutePath
+        }
+        val req = OneTimeWorkRequestBuilder<ConvertWorker>()
+            .setExpedited(OutOfQuotaPolicy.RUN_AS_NON_EXPEDITED_WORK_REQUEST)
+            .setConstraints(Constraints.NONE)
+            .setInputData(
+                Data.Builder()
+                    .putString(ConvertWorker.KEY_TRIGGER, ConvertWorker.TRIGGER_PICKED)
+                    .putStringArray(ConvertWorker.KEY_DIRS, dirs.map { it.absolutePath }.toTypedArray())
+                    .putString(ConvertWorker.KEY_LIST, listPath)
+                    .build(),
+            )
+            .addTag(WORK_CONVERT)
+            .build()
+        WorkManager.getInstance(ctx).enqueueUniqueWork(WORK_CONVERT, ExistingWorkPolicy.APPEND_OR_REPLACE, req)
+    }
+
     /** Starts a conversion now. [night] is the day key of the 3 AM check it stands for, if any. */
     fun runNow(ctx: Context, trigger: String, night: String? = null) {
         val req = OneTimeWorkRequestBuilder<ConvertWorker>()

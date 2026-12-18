@@ -20,6 +20,30 @@ object Scanner {
 
     fun rootLabel(s: Settings) = if (s.includeCamera) "Pictures and Camera (DCIM)" else "Pictures"
 
+    /** True when this file is a kind PixPress turns into WebP. */
+    fun canConvert(f: File) = f.extension.lowercase() in EXTENSIONS
+
+    /**
+     * Photos to convert in the folders and files the user picked in the Gallery.
+     * Only the folder itself, not its subfolders. Ignores the Camera setting because the user chose them.
+     */
+    fun findPicked(ctx: Context, dirs: List<File>, files: List<File>): List<File> {
+        val skip = SkipList(ctx)
+        val now = System.currentTimeMillis()
+        val picked = dirs.flatMap { d -> d.listFiles()?.toList().orEmpty() } + files
+        return picked.asSequence()
+            .filter { f ->
+                f.isFile && !f.name.startsWith(".") && canConvert(f) && f.length() > 0 &&
+                    now - f.lastModified() > PICKED_SETTLE_MS && !skip.contains(f)
+            }
+            .distinctBy { it.absolutePath }
+            .sortedBy { it.lastModified() }
+            .toList()
+    }
+
+    /** A photo saved a few seconds ago may still be writing. */
+    private const val PICKED_SETTLE_MS = 5_000L
+
     fun findPending(ctx: Context, s: Settings): List<File> {
         val skip = SkipList(ctx)
         val now = System.currentTimeMillis()

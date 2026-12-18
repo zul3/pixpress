@@ -18,6 +18,9 @@ Get **pixpress.apk** from the [latest release](../../releases/tag/latest) and op
 - **Auto-organise** (optional): moves new WebP files into `Pictures/PixPress/<year>/<month>/<category>/`.
   - Date folders work without AI.
   - Category folders (Screenshots, Receipts, Documents, People, Food, Pets, Nature, Places, Memes, Other) need your own AI key: Google Gemini, OpenAI or Anthropic Claude. Without a key, nothing is sent anywhere and photos aren't sorted by category.
+- **Gallery:** folders with photo count and size, full-screen viewer with zoom, photo details, share, open with, set as wallpaper, sort, grid size, search.
+- **Delete** photos or whole folders (asks first). Deleted photos stay in Recently deleted (hidden folder `.PixPressBin`) for 30 days and can be restored.
+- **Convert by folder:** pick folders or photos in the Gallery and convert just those.
 - Quality slider, optional max size (4K, 2K, Full HD), optional camera (DCIM) folder.
 - Update log with the 5 latest updates, and a Check for update button.
 

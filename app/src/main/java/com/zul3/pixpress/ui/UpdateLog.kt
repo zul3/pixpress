@@ -35,6 +35,18 @@ object UpdateLog {
 
     val all = listOf(
         AppUpdate(
+            "1.0.14", "18 Dec 2026", "Full gallery, delete and convert by folder",
+            listOf(
+                "Photo viewer: pinch or double-tap to zoom, swipe between photos, tap to hide the bars.",
+                "Photo details: date taken, size, dimensions, camera and folder.",
+                "Open with another app, or set a photo as wallpaper or contact picture.",
+                "Sort photos by newest, oldest, largest or name, grouped by day. Change the grid size.",
+                "Search folders, and sort them by how many photos are left to convert.",
+                "Delete photos or whole folders, with a check first. Deleted photos go to Recently deleted for 30 days, where you can restore them.",
+                "Press and hold folders, then tap Convert to turn their photos into WebP. Or open a folder and tap Convert, or convert just the photos you picked.",
+            ),
+        ),
+        AppUpdate(
             "1.0.13", "18 Dec 2026", "New look and Gallery",
             listOf(
                 "New logo and a violet, pink and cyan colour theme.",

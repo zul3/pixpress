@@ -35,7 +35,7 @@ class ConvertWorker(ctx: Context, params: WorkerParameters) : CoroutineWorker(ct
         val prefs = Prefs.get(ctx)
         val trigger = inputData.getString(KEY_TRIGGER) ?: TRIGGER_MANUAL
         val night = inputData.getString(KEY_NIGHT)
-        val scheduled = trigger != TRIGGER_MANUAL
+        val scheduled = trigger == TRIGGER_NIGHT || trigger == TRIGGER_CATCHUP
         val s = prefs.settings.value
 
         if (!Storage.hasAccess(ctx)) {
@@ -51,7 +51,15 @@ class ConvertWorker(ctx: Context, params: WorkerParameters) : CoroutineWorker(ct
         runCatching { setForeground(fgInfo(0, 0)) }
 
         try {
-            val files = Scanner.findPending(ctx, s)
+            val files = if (trigger == TRIGGER_PICKED) {
+                val dirs = inputData.getStringArray(KEY_DIRS).orEmpty().map { java.io.File(it) }
+                val listFile = inputData.getString(KEY_LIST)?.let { java.io.File(it) }
+                val picked = listFile?.let { lf -> runCatching { lf.readLines().filter { it.isNotBlank() }.map { java.io.File(it) } }.getOrNull() }.orEmpty()
+                listFile?.delete()
+                Scanner.findPicked(ctx, dirs, picked)
+            } else {
+                Scanner.findPending(ctx, s)
+            }
             setProgress(workDataOf(P_DONE to 0, P_TOTAL to files.size, P_SAVED to 0L))
 
             val key = prefs.aiKey()
@@ -130,6 +138,10 @@ class ConvertWorker(ctx: Context, params: WorkerParameters) : CoroutineWorker(ct
         const val TRIGGER_NIGHT = "night"
         const val TRIGGER_CATCHUP = "catchup"
         const val TRIGGER_MANUAL = "manual"
+        /** Folders or photos picked in the Gallery. */
+        const val TRIGGER_PICKED = "picked"
+        const val KEY_DIRS = "dirs"
+        const val KEY_LIST = "list"
 
         const val P_DONE = "done"
         const val P_TOTAL = "total"
