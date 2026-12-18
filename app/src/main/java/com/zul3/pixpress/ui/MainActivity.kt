@@ -8,6 +8,7 @@ import androidx.activity.enableEdgeToEdge
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Home
 import androidx.compose.material.icons.rounded.Info
+import androidx.compose.material.icons.rounded.PhotoLibrary
 import androidx.compose.material.icons.rounded.Tune
 import androidx.compose.material3.Icon
 import androidx.compose.material3.NavigationBar
@@ -46,6 +47,7 @@ class MainActivity : ComponentActivity() {
 
 enum class Tab(val label: String, val icon: ImageVector) {
     HOME("Home", Icons.Rounded.Home),
+    GALLERY("Gallery", Icons.Rounded.PhotoLibrary),
     SETTINGS("Settings", Icons.Rounded.Tune),
     ABOUT("About", Icons.Rounded.Info),
 }
@@ -85,6 +87,7 @@ fun AppRoot() {
     ) { pad ->
         when (tab) {
             Tab.HOME -> HomeScreen(pad, resumeTick, onOpenSettings = { tab = Tab.SETTINGS })
+            Tab.GALLERY -> GalleryScreen(pad, resumeTick)
             Tab.SETTINGS -> SettingsScreen(pad)
             Tab.ABOUT -> AboutScreen(pad, onOpenLog = { showLog = true })
         }

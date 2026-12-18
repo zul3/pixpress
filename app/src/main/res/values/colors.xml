@@ -1,6 +1,7 @@
 <resources>
-    <color name="brand_teal">#0E7C6B</color>
-    <color name="brand_teal_dark">#0A5A4E</color>
-    <color name="brand_coral">#FF7A59</color>
-    <color name="brand_cream">#FFF8F0</color>
+    <color name="brand_violet">#6C3BFF</color>
+    <color name="brand_night">#1B1446</color>
+    <color name="brand_pink">#FF4F81</color>
+    <color name="brand_cyan">#22D3EE</color>
+    <color name="brand_mist">#F7F5FF</color>
 </resources>

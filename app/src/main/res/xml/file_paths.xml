@@ -1,4 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <paths>
     <cache-path name="updates" path="updates/" />
+    <!-- Lets the gallery share photos from Pictures and DCIM. -->
+    <external-path name="Pictures" path="Pictures/" />
+    <external-path name="DCIM" path="DCIM/" />
 </paths>

@@ -83,7 +83,7 @@ fun AboutScreen(pad: PaddingValues, onOpenLog: () -> Unit) {
     ) {
         item {
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                Box(Modifier.size(72.dp).background(Teal, RoundedCornerShape(20.dp)), contentAlignment = Alignment.Center) {
+                Box(Modifier.size(72.dp).background(BrandGlow, RoundedCornerShape(20.dp)), contentAlignment = Alignment.Center) {
                     Image(painterResource(R.drawable.ic_launcher_foreground), null, Modifier.size(72.dp))
                 }
                 Spacer(Modifier.width(16.dp))
@@ -165,6 +165,8 @@ fun AboutScreen(pad: PaddingValues, onOpenLog: () -> Unit) {
                     "Only after the check passes is the original deleted.",
                     "Every night at 3 AM it does this for new photos. If that check fails or doesn't run, you get a notification.",
                     "With an AI key, it can also sort photos into folders like Screenshots, People and Receipts.",
+                    "Auto-organise only moves the WebP files PixPress makes. Other files are never moved.",
+                    "The Gallery tab shows your photos by folder. Press and hold to select and share.",
                 ).forEach { Text("• $it", style = MaterialTheme.typography.bodyMedium) }
             }
         }

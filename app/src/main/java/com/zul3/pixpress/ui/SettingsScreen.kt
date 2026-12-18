@@ -132,7 +132,7 @@ fun SettingsScreen(pad: PaddingValues) {
             SectionCard("Organise", Icons.Rounded.FolderSpecial) {
                 CheckRow(
                     "Auto-organise files by date and category",
-                    "Moves each new WebP into Pictures/PixPress.",
+                    "Moves only the WebP files PixPress makes into Pictures/PixPress. Other files are never moved.",
                     s.organise,
                 ) { on -> prefs.update { it.copy(organise = on) } }
                 if (s.organise) {

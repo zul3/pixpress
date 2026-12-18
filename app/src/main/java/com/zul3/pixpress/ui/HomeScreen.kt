@@ -1,5 +1,11 @@
 package com.zul3.pixpress.ui
 
+import androidx.compose.foundation.layout.offset
+
+import androidx.compose.ui.res.painterResource
+
+import androidx.compose.foundation.Image
+
 import android.Manifest
 import android.content.ActivityNotFoundException
 import android.content.Intent
@@ -274,9 +280,13 @@ private fun Hero(saved: Long, count: Long) {
     Box(
         Modifier
             .fillMaxWidth()
-            .background(Brush.linearGradient(listOf(Teal, TealDark)), RoundedCornerShape(28.dp))
+            .background(BrandGlow, RoundedCornerShape(28.dp))
             .padding(22.dp),
     ) {
+        Image(
+            painterResource(com.zul3.pixpress.R.drawable.ic_launcher_foreground), null,
+            Modifier.size(110.dp).align(Alignment.TopEnd).offset(x = 22.dp, y = (-22).dp),
+        )
         Column {
             Text("PixPress", color = Color.White.copy(alpha = 0.85f), style = MaterialTheme.typography.titleMedium)
             Spacer(Modifier.height(6.dp))
@@ -288,7 +298,7 @@ private fun Hero(saved: Long, count: Long) {
             Text("saved so far", color = Color.White.copy(alpha = 0.85f), style = MaterialTheme.typography.bodyLarge)
             Spacer(Modifier.height(12.dp))
             Box(
-                Modifier.background(Coral, RoundedCornerShape(50)).padding(horizontal = 12.dp, vertical = 6.dp),
+                Modifier.background(AccentGlow, RoundedCornerShape(50)).padding(horizontal = 12.dp, vertical = 6.dp),
             ) {
                 Text(
                     "$count photo${if (count == 1L) "" else "s"} converted",

@@ -35,6 +35,15 @@ object UpdateLog {
 
     val all = listOf(
         AppUpdate(
+            "1.0.13", "18 Dec 2026", "New look and Gallery",
+            listOf(
+                "New logo and a violet, pink and cyan colour theme.",
+                "New Gallery tab: your photos by folder, each showing photo count and size in the corner.",
+                "Press and hold photos to select them, then tap Share.",
+                "Auto-organise only moves the WebP files PixPress makes. Other files stay where they are.",
+            ),
+        ),
+        AppUpdate(
             "1.0.12", "17 Dec 2026", "3 AM switch on Home",
             listOf(
                 "New on/off switch for the automatic 3 AM run, right on the Home screen.",
